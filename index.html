@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Batang Adik Sa ML Trip By Kyle</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #000;
+            overflow-x: hidden;
+        }
+
+        /* Language Selector */
+        .language-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            z-index: 2000;
+            border-bottom: 2px solid #ff0000;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 2px solid #ff0000;
+            color: #fff;
+            padding: 10px 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .lang-btn:hover {
+            background: #ff0000;
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+        }
+
+        .lang-btn.active {
+            background: #ff0000;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+        }
+
+        /* Intro Screen */
+        .intro-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #000 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeOut 1s ease-in-out 3s forwards;
+        }
+
+        .intro-text {
+            font-size: 3rem;
+            color: #ff0000;
+            text-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
+            animation: glow 2s ease-in-out infinite;
+            letter-spacing: 5px;
+            font-weight: bold;
+        }
+
+        .intro-subtext {
+            font-size: 1.5rem;
+            color: #888;
+            margin-top: 20px;
+            animation: pulse 1.5s ease-in-out infinite;
+            letter-spacing: 2px;
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 20px rgba(255, 0, 0, 0.5); }
+            50% { text-shadow: 0 0 40px rgba(255, 0, 0, 0.9), 0 0 60px rgba(255, 0, 0, 0.7); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 1; }
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        /* Main Content */
+        .main-content {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #000 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 100px 20px 20px 20px;
+            opacity: 0;
+            animation: fadeIn 1s ease-in-out 3.5s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .wanted-poster {
+            background: #1a1a1a;
+            border: 15px solid #ff0000;
+            box-shadow: 0 20px 60px rgba(255, 0, 0, 0.3), 0 0 100px rgba(255, 0, 0, 0.2);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+            transform: rotate(-1deg);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: rotate(-1deg) translateY(0px); }
+            50% { transform: rotate(-1deg) translateY(-10px); }
+        }
+
+        .wanted-header {
+            text-align: center;
+            border-bottom: 5px solid #ff0000;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .wanted-title {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #ff0000;
+            text-transform: uppercase;
+            letter-spacing: 10px;
+            text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.5), 0 0 30px rgba(255, 0, 0, 0.5);
+        }
+
+        .reward {
+            font-size: 2.5rem;
+            color: #00ff00;
+            font-weight: bold;
+            margin-top: 15px;
+            animation: bounce 2s ease-in-out infinite;
+            text-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .reward-label {
+            font-size: 1.2rem;
+            color: #888;
+            margin-top: 10px;
+            letter-spacing: 3px;
+        }
+
+        .photo-container {
+            text-align: center;
+            margin: 30px 0;
+            border: 5px solid #ff0000;
+            padding: 10px;
+            background: #000;
+            box-shadow: inset 0 0 20px rgba(255, 0, 0, 0.3);
+        }
+
+        .photo-container img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+            margin: 0 auto;
+            filter: grayscale(20%) contrast(1.1);
+        }
+
+        .criminal-name {
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-align: center;
+            color: #ff0000;
+            margin: 20px 0;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            text-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+        }
+
+        .charges {
+            background: #0a0a0a;
+            padding: 20px;
+            border: 3px solid #ff0000;
+            margin-top: 20px;
+            box-shadow: inset 0 0 20px rgba(255, 0, 0, 0.2);
+        }
+
+        .charges h3 {
+            color: #ff0000;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .charges ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .charges li {
+            padding: 8px 0;
+            border-bottom: 1px solid #333;
+            font-size: 1.1rem;
+            color: #ccc;
+        }
+
+        .charges li:before {
+            content: "► ";
+            margin-right: 10px;
+            color: #ff0000;
+        }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 1.2rem;
+            color: #ff0000;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .intro-text { font-size: 2rem; }
+            .intro-subtext { font-size: 1rem; }
+            .wanted-title { font-size: 2.5rem; letter-spacing: 5px; }
+            .reward { font-size: 1.8rem; }
+            .criminal-name { font-size: 1.8rem; }
+            .lang-btn { padding: 8px 15px; font-size: 0.9rem; }
+            .language-bar { padding: 10px 15px; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Language Selector -->
+    <div class="language-bar">
+        <button class="lang-btn active" onclick="switchLanguage('en')">ENGLISH</button>
+        <button class="lang-btn" onclick="switchLanguage('tl')">TAGALOG</button>
+    </div>
+
+    <!-- Intro Screen -->
+    <div class="intro-screen">
+        <div class="intro-text">LOADING</div>
+        <div class="intro-subtext">Powered By Budoy Unggoy...</div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="wanted-poster">
+            <div class="wanted-header">
+                <div class="wanted-title" data-en="WANTED" data-tl="HINAHANAP">WANTED</div>
+                <div class="reward">$999,999,999,999</div>
+                <div class="reward-label" data-en="REWARD" data-tl="GANTIMPALA">REWARD</div>
+            </div>
+
+            <div class="photo-container">
+                <img src="https://i.ibb.co/gL64kMQd/IMG-20251223-150541.jpg" alt="Budoy Unggoy">
+            </div>
+
+            <div class="criminal-name">BUDOY UNGGOY</div>
+
+            <div class="charges">
+                <h3 data-en="CHARGES INCLUDE:" data-tl="MGA KASO:">CHARGES INCLUDE:</h3>
+                <ul id="charges-list">
+                    <li data-en="Being too awesome for this world" data-tl="Sobrang astig para sa mundong ito">Being too awesome for this world</li>
+                    <li data-en="Stealing everyone's snacks" data-tl="Nagnakaw ng mga merienda ng lahat">Stealing everyone's snacks</li>
+                    <li data-en="Extreme handsomeness (public hazard)" data-tl="Sobrang pogi (delikado sa publiko)">Extreme handsomeness (public hazard)</li>
+                    <li data-en="Making siblings jealous 24/7" data-tl="Pinagseselosan ng mga kapatid 24/7">Making siblings jealous 24/7</li>
+                    <li data-en="Refusing to share the WiFi password" data-tl="Ayaw magbigay ng WiFi password">Refusing to share the WiFi password</li>
+                </ul>
+            </div>
+
+            <div class="footer-text">
+                <div data-en="APPROACH WITH CAUTION" data-tl="MAG-INGAT SA PAGLAPIT">APPROACH WITH CAUTION</div>
+                <div data-en="EXTREMELY DANGEROUS... TO YOUR FOOD SUPPLY!" data-tl="NAPAKADELIKADO... SA IYONG MGA PAGKAIN!" style="margin-top: 10px;">EXTREMELY DANGEROUS... TO YOUR FOOD SUPPLY!</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchLanguage(lang) {
+            // Update button states
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Update all text elements
+            document.querySelectorAll('[data-en]').forEach(element => {
+                if (lang === 'en') {
+                    element.textContent = element.getAttribute('data-en');
+                } else {
+                    element.textContent = element.getAttribute('data-tl');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
